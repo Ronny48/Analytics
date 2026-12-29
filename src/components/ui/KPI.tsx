@@ -5,13 +5,7 @@ import { Label, Pie, PieChart, Sector } from "recharts";
 import type { PieSectorShapeProps } from "recharts/types/polar/Pie";
 import { MoreHorizontal } from "lucide-react";
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardFooter,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ChartContainer,
   ChartStyle,
@@ -24,17 +18,17 @@ const earningsData = [
   {
     name: "Offline",
     value: 210,
-    fill: "var(--color-offline)",
+    fill: "#0F123F",
   },
   {
     name: "Online",
     value: 142,
-    fill: "var(--color-online)",
+    fill: "#FE981E",
   },
   {
     name: "Trade",
     value: 100,
-    fill: "var(--color-trade)",
+    fill: "#F74D65",
   },
 ];
 
@@ -103,11 +97,11 @@ export function ChartPieInteractive() {
         </button>
       </CardHeader>
 
-      <CardContent className="flex flex-col items-center justify-center gap-4 pb-0">
+      <CardContent className="flex flex-col items-center justify-center gap-2 pb-0">
         <ChartContainer
           id={id}
           config={chartConfig}
-          className="aspect-square w-full max-w-[320px]"
+          className="aspect-square w-full max-w"
         >
           <PieChart>
             <Pie
@@ -157,25 +151,14 @@ export function ChartPieInteractive() {
         </ChartContainer>
       </CardContent>
 
-      <CardFooter className="flex flex-col gap-3 px-4 pt-0 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex p-2 justify-between">
         {earningsData.map((segment) => (
-          <div
-            key={segment.name}
-            className="flex items-center gap-3 rounded-2xl border border-border bg-muted/50 px-4 py-3 sm:flex-1"
-          >
-            <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: segment.fill }}
-            />
-            <div className="grid gap-1">
-              <span className="text-sm font-medium">{segment.name}</span>
-              <span className="text-xs text-muted-foreground">
-                ${segment.value.toLocaleString()}
-              </span>
-            </div>
+          <div key={segment.name} className="flex items-center gap-2">
+            <span className={`h-2 w-2 rounded-full bg-[${segment.fill}]`} />
+            {segment.name}
           </div>
         ))}
-      </CardFooter>
+      </div>
     </Card>
   );
 }

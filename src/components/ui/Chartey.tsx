@@ -121,10 +121,15 @@ export default function Chartey() {
                 width={28}
               />
               <Tooltip
-                cursor={{ stroke: "var(--color-border)", strokeWidth: 1 }}
+                cursor={{
+                  stroke: "var(--color-border)",
+                  strokeWidth: 20,
+                  strokeLinecap: "round",
+                }}
                 contentStyle={{
                   backgroundColor: "var(--background)",
                   borderColor: "var(--border)",
+                  backgroundBlendMode: "hue",
                 }}
               />
               <Line
